@@ -1,0 +1,47 @@
+{
+  "projecten": [
+    {
+      "title": "CasaOS / Crafty",
+      "samenvatting": "Dit project dient voor het creëren van een Minecraft server. Door gebruik te maken van de debian cli waarop CasaOs draait. Op CasaOs draait de applicatie crafty die het aanmaken van minecraft severs zeer gemakkelijk maakt. Zo dat als je een minecraft server maakt dit gemakkelijk aan te maken is en te delen. ",
+      "afbeelding": "images/crafty.jpg",
+      "alt": "Foto van crafty",
+      "link": "project-debian.html"
+    },
+    
+    {
+      "title": "Ai assistent / local",
+      "samenvatting": "Dit  project dient als assistent tijdens het school werk. Door te zeggen hey kan je even kijken op mijn scherm kijk de AI op je scherm en zegt die wat er miss is. Ook als je vraagt hey open dit opent die dat. Ook kan die dingen op zoeken en geeft en verteld die jou dan het antwoord door te praten.",
+      "afbeelding": "images/JARVIS.png",
+      "alt": "JARVIS",
+      "link": "project2.html"
+    },
+    {
+      "title": "Site voor data analyse",
+      "samenvatting": "Aan dit project wordt gewerkt.",
+      "afbeelding": "images/placeholder.png",
+      "alt": "Foto van project3",
+      "link": "project3.html"
+    },
+    {
+      "title": "Project 4",
+      "samenvatting": "Aan dit project wordt gewerkt.",
+      "afbeelding": "images/placeholder.png",
+      "alt": "Foto van project4",
+      "link": "project4.html"
+    },
+    {
+      "title": "Project 5",
+      "samenvatting": "Aan dit project wordt gewerkt.",
+      "afbeelding": "images/placeholder.png",
+      "alt": "Foto van project5",
+      "link": "project5.html"
+    },
+    {
+      "title": "Project 6",
+      "samenvatting": "Aan dit project wordt gewerkt.",
+      "afbeelding": "images/placeholder.png",
+      "alt": "Foto van project6",
+      "link": "project6.html"
+    }
+  ]
+}
