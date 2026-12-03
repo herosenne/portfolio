@@ -1,6 +1,8 @@
 body {
-    background-image: url(/images/bg.jpg) ;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-    background-size: 100% 100%;
+    background-image: 
+    linear-gradient(rgba(0, 0, 0, 0.55), rgba(0, 0, 0, 0.55)),
+    url('/images/moederbord.jpg');
+    background-position: center;
+    background-attachment: scroll;
+    background-size: cover;
 }
