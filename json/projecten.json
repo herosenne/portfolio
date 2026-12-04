@@ -9,25 +9,25 @@
     },
     
     {
-      "title": "Ai assistent / local",
+      "title": "Ai assistent",
       "samenvatting": "Dit  project dient als assistent tijdens het school werk. Door te zeggen hey kan je even kijken op mijn scherm kijk de AI op je scherm en zegt die wat er miss is. Ook als je vraagt hey open dit opent die dat. Ook kan die dingen op zoeken en geeft en verteld die jou dan het antwoord door te praten.",
-      "afbeelding": "images/JARVIS.png",
+      "afbeelding": "images/ai.jpg",
       "alt": "JARVIS",
-      "link": "project2.html"
+      "link": "project-ai-assistent.html"
     },
     {
       "title": "Site voor data analyse",
-      "samenvatting": "Aan dit project wordt gewerkt.",
-      "afbeelding": "images/placeholder.png",
-      "alt": "Foto van project3",
-      "link": "project3.html"
+      "samenvatting": "Dit project diende voor mijn stage plaats. Ze wilde een manier om te zien hoeveel mensen er binnen en buitenkomen in hun vesteging. Dit heb ik gedaan voor hun aan de hand van een website die de data bijhouden en hun ook een wekelijke mail stuurde.",
+      "afbeelding": "images/data-analyse.jpg",
+      "alt": "data analyse",
+      "link": "project-data-analyse.html"
     },
     {
-      "title": "Project 4",
-      "samenvatting": "Aan dit project wordt gewerkt.",
-      "afbeelding": "images/placeholder.png",
-      "alt": "Foto van project4",
-      "link": "project4.html"
+      "title": "Thuis netwerk architectuur",
+      "samenvatting": "Met dit project neem ik een iets diepere kijk in mijn thuis netwerk. Om te laten zien dat het niet altijd duur hoeft te zijn om leuke en handige dingen te doen met je thuis netwerk. Ook leg ik uit waarom ik dit heb gedaan en waarom ik het op deze manier heb gedaan.",
+      "afbeelding": "images/netwerk.jpg",
+      "alt": "homelab",
+      "link": "project-homelab.html"
     },
     {
       "title": "Project 5",

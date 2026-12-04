@@ -4,7 +4,17 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>-bijdragers'
 }).addTo(kaart);
 
-L.marker([51.3478, 4.6822]).addTo(kaart).bindPopup("Sint-Lenaarts").openPopup();
+const logo = L.icon({
+    iconUrl: "/images/svg.svg",
+    iconSize: [48, 48],
+    iconAnchor: [24, 24],
+    popupAnchor: [0, -26]
+})
+
+L.marker([51.3478, 4.6822], {icon: logo})
+    .addTo(kaart)
+    .bindPopup("Sint-Lenaarts")
+    .openPopup();
 
 const polygon = L.polygon([
 	[51.316176, 4.662826],

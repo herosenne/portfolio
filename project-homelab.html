@@ -3,46 +3,48 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Senne Van Ginckel - project die hij heeft gemaakt</title>
-    <meta name="description" content="Leeg project">
+    <title>Senne Van Ginckel - homelab en netwerk pagina</title>
+    <meta name="description" content="Hier staat meer uitleg over de homelab en netwerk van Senne Van Ginckel">
+    <link rel="icon" type="image/x-icon" href="images/site-logo.ico">
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <!-- <link rel="stylesheet" href="css/tailwind.css"> -->
     <link rel="stylesheet" href="css/style.css">
+    <script defer src="js/script.js"></script>
+
 </head>
 <body>
+    <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute">Ga naar de inhoud</a>
     <div class="flex flex-col gap-3">
 
         <header class="flex gap-3 py-4 border-b border-gray-200 items-center flex-row justify-between">
-            <a href="index.html"><img src="images/site-logo.png" alt="Dit is het logo van de site van de webiste" height="50" width="50" class="bg-[#8C593B] text-amber-200 border border-amber-400/40 rounded-lg  ml-4"></a>
-            
+            <a href="index.html"><img src="images/site-logo.ico" alt="Dit is het logo van de site van de webiste" height="50" width="50" class="bg-[#8C593B] text-amber-200 border border-amber-400/40 rounded-lg  ml-4"></a>
+
             <input type="checkbox" id="menu-knop" class="peer sr-only"/>
             <label for="menu-knop" class="bg-amber-950 text-[#D9A87E] border border-[#D9A87E] px-3 py-2 rounded-lg hover:bg-[#8C7D7B] hover:px-4 hover:py-3 md:hidden">Menu</label>
-            
+
             <nav class="hidden w-full peer-checked:block md:block md:w-auto">
                 <ul class="flex flex-wrap gap-x-6 gap-y-2">
 
-                    <li><a href="index.html" aria-current="page"  class="bg-[#8C593B] text-[#D9A87E] border border-[#D9A87E] px-3 py-2 rounded-lg hover:bg-[#8C7D7B]  hover:px-4 hover:py-3 ">Home</a></li>
+                    <li><a href="index.html" class="bg-[#D9A87E] text-[#8C593B]  border border-[#8C593B] px-3 py-2 rounded-lg hover:bg-[#8C7D7B]  hover:px-4 hover:py-3 ">Home</a></li>
 
-                    <li><a href="portfolio.html" class="bg-[#D9A87E] text-[#8C593B] border border-[#8C593B] px-3 py-2 rounded-lg hover:bg-[#8C7D7B]  hover:px-4 hover:py-3 ">Portfolio</a></li>
+                    <li><a href="portfolio.html" aria-current="page" class="bg-[#8C593B] text-[#D9A87E] border border-[#D9A87E] px-3 py-2 rounded-lg hover:bg-[#8C7D7B]  hover:px-4 hover:py-3 ">Portfolio</a></li>
 
-                    <!-- <li><a href="project.html" class="bg-amber-950/40 text-amber-200 border border-amber-400/40 px-3 py-2 rounded-lg hover:bg-slate-950 hover:px-4 hover:py-3" >Project</a></li> -->
-                     
                     <li><a href="contact.html" class="bg-[#D9A87E] text-[#8C593B] border border-[#8C593B] px-3 py-2 rounded-lg hover:bg-[#8C7D7B] hover:px-4 hover:py-3" >Contact</a></li>
                 </ul>
             </nav>
 
-            <a href="https://github.com/herosenne" target="_blank"><img src="images/github.png" alt="Dit is een link naar mijn github pagina" height="50" width="50" class="bg-[#8C593B] text-amber-200 border border-amber-400/40 rounded-lg mr-4"></a>
+            <a href="https://github.com/herosenne" target="_blank"><img src="images/github.ico" alt="Dit is een link naar mijn github pagina" height="50" width="50" class="bg-[#8C593B] text-amber-200 border border-amber-400/40 rounded-lg mr-4"></a>
         </header>
 
-        <main class="grid grid-cols-3 md:grid-cols-9 gap-4 p-4 max-w-7xl mx-auto">
-            
+        <main id="inhoud" class="grid grid-cols-3 md:grid-cols-9 gap-4 p-4 max-w-7xl mx-auto">
+
 
             <section class="col-span-3 md:col-span-9 border-2 border-[#8C593B] bg-[#122426]/95 rounded-lg mt-4 p-4 hover:bg-slate-950/80">
                 <h1 class="text-2xl text-gray-200">De nieuwste projecten komen weldra online</h1>
-                
+
             </section>
 
-            
+
         </main>
 
         <footer class="flex flex-row gap-3 border-t border-gray-200 items-center justify-between p-2 bg-slate-950/60 ">
@@ -51,9 +53,9 @@
                 <p class="text-slate-400 text-xs">Portfolio</p>
             </div>
             <a href="contact.html" class="px-3 py-2 rounded-lg hover:border hover:border-amber-400/40  text-[#D9A87E] hover:px-4 hover:py-3">Mail mij</a>
-            <p class="text-[#D9A87E] text-sm mr-4 py-6"> &copy; 2026</p>
+            <p class="text-[#D9A87E] text-sm mr-4 py-6"> &copy; <span data-jaar>2026</span></p>
         </footer>
-        
+
     </div>
 </body>
 </html>
