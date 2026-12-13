@@ -5,8 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Senne Van Ginckel - Hier staan alle projecten</title>
     <meta name="description" content="Dit is een de project pagina hier staan alle projecten van Senne Van Ginckel">
+    <link rel="canonical" href="https://senne-van-ginckel.netlify.app/portfolio.html">
+
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="nl_BE">
+    <meta property="og:site_name" content="Senne Van Ginckel">
+    <meta property="og:title" content="Senne Van Ginckel - Portfolio pagina">
+    <meta property="og:description" content="Bekijk mijn projecten hier.">
+    <meta property="og:url" content="https://senne-van-ginckel.netlify.app/portfolio.html">
+    <meta property="og:image" content="https://senne-van-ginckel.netlify.app/images/foto-kleiner.jpg">
+    <meta property="og:image:alt" content="Senne Van Ginckel, selfie">
+
     <link rel="icon" type="image/x-icon" href="images/site-logo.ico">
-    <!-- <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script> -->
     <link rel="stylesheet" href="css/tailwind.css">
     <link rel="stylesheet" href="css/style.css">
     <script defer src="js/portfolio.js"></script>
@@ -26,26 +36,26 @@
             <nav class="hidden w-full peer-checked:block md:block md:w-auto">
                 <ul class="flex flex-wrap gap-x-6 gap-y-2">
 
-                    <li><a href="index.html" class="bg-[#D9A87E] text-[#8C593B]  border border-[#8C593B] px-3 py-2 rounded-lg hover:bg-[#8C7D7B]  hover:px-4 hover:py-3 ">Home</a></li>
+                    <li><a href="index.html" class="bg-[#D9A87E] text-[#3B2B06]  border border-[#8C593B] px-3 py-2 rounded-lg hover:bg-[#8C7D7B]  hover:px-4 hover:py-3 ">Home</a></li>
 
-                    <li><a href="portfolio.html" aria-current="page" class="bg-[#8C593B] text-[#D9A87E] border border-[#D9A87E] px-3 py-2 rounded-lg hover:bg-[#8C7D7B]  hover:px-4 hover:py-3 ">Portfolio</a></li>
+                    <li><a href="portfolio.html" aria-current="page" class="bg-[#8C593B] text-[#3B2B06] border border-[#D9A87E] px-3 py-2 rounded-lg hover:bg-[#8C7D7B]  hover:px-4 hover:py-3 ">Portfolio</a></li>
 
-                    <li><a href="contact.html" class="bg-[#D9A87E] text-[#8C593B] border border-[#8C593B] px-3 py-2 rounded-lg hover:bg-[#8C7D7B] hover:px-4 hover:py-3" >Contact</a></li>
+                    <li><a href="contact.html" class="bg-[#D9A87E] text-[#3B2B06] border border-[#8C593B] px-3 py-2 rounded-lg hover:bg-[#8C7D7B] hover:px-4 hover:py-3" >Contact</a></li>
                 </ul>
             </nav>
 
             <a href="https://github.com/herosenne" target="_blank"><img src="images/github.ico" alt="Dit is een link naar mijn github pagina" height="50" width="50" class="bg-[#8C593B] text-amber-200 border border-amber-400/40 rounded-lg mr-4"></a>
         </header>
 
-        <main id="inhoud" class="grid grid-cols-3 md:grid-cols-9 gap-4 p-4 max-w-7xl mx-auto min-h-screen">
+        <div id="inhoud" class="grid grid-cols-3 md:grid-cols-9 gap-4 p-4 max-w-7xl mx-auto min-h-screen">
             <aside class="col-span-3 md:col-span-9 border-2 border-[#8C593B] bg-[#122426]/95 rounded-lg mt-4 p-4">
                 <h1 class="text-2xl text-gray-200">Project pagina.</h1>
                 <p class="text-gray-200">Op deze pagina staan al mijn projecten.</p>
                 <p id="melding" class="text-amber-200 mt-2">Even geduld...</p>
             </aside>
 
-            <div id="lijst" class="col-span-3 md:col-span-9 grid grid-cols-3 md:grid-cols-9 gap-4"></div>
-        </main>
+            <main id="lijst" class="col-span-3 md:col-span-9 grid grid-cols-3 md:grid-cols-9 gap-4"></main>
+        </div>
 
         <footer class="flex flex-row gap-3 border-t border-gray-200 items-center justify-between p-2 bg-slate-950/60 ">
             <div class="ml-4">
@@ -61,7 +71,7 @@
                 <a data-veld="link" href="">
                     <img data-veld="afbeelding" src="" alt="" width="369" height="246" class="w-full h-auto aspect-369/246 object-cover rounded-lg border border-[#8C593B]">
                     <h1 data-veld="title" class="text-3xl text-gray-200 pb-4 pt-4 text-center uppercase "></h1>
-                    <p data-veld="samenvatting" class="text-gray-200 border-t border-gray-200 pb-4 text-base/7"></p>
+                    <p data-veld="samenvatting" class="text-gray-200 border-t pt-4 border-gray-200 pb-4 text-base/7"></p>
                 </a>
             </section>
         </template>

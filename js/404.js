@@ -1,5 +1,5 @@
 
-fetch('').then(response => {
+fetch('https://meme-api.com/gimme').then(response => {
             if (response.ok) 
             {
                 return response.json();
@@ -10,8 +10,8 @@ fetch('').then(response => {
             }
             }).then(data => {
                 const rMeme = data[Math.floor(Math.random() * data.length)];
-                document.getElementById("meme-foto").src = rMeme.afbeelding;
-                document.getElementById("meme-tekst").textContent = rMeme.tekst;
+                document.getElementById("meme-foto").src = data.url;
+                
             }).catch(fout => 
             {
             document.getElementById("melding-404").textContent = "De foto kon niet wordenopgehaald. Probeer het later opnieuw.";
