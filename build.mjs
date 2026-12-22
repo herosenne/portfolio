@@ -129,10 +129,6 @@ ${extra}
     <div class="filters" hidden>${filters.map(([label,ids])=>`<button aria-pressed="${!ids}" data-ids="${ids}">${label}</button>`).join('')}</div>
     <div class="cards" aria-live="polite">${cards.join('\n').replaceAll('h3>','h2>')}</div>
   </section>${cta}`,1,`<script defer src="${root}js/portfolio.js"></script>`)
-  const guide=`<details open><summary>${t('Installatie in drie stappen','Installation in three steps')}</summary>
-    <ol><li>${t('Download de','Download the')} <a href="https://www.debian.org/distrib/">Debian netinst ISO</a>. ${t('Schrijf het bestand met','Write the image using')} <a href="https://etcher.balena.io/">balenaEtcher</a> ${t('naar een lege USB-stick. Start de pc vanaf de stick en installeer Debian zonder desktop. Maak eerst een back-up van de doelschijf.','to an empty USB drive. Back up the target disk, boot from USB and install Debian without a desktop environment.')}</li>
-    <li>${t('Werk de pakketlijst bij en installeer curl. Volg daarna de installatie-instructies van','Update the package list and install curl. Then follow the installation instructions from')} <a href="https://casaos.io/">CasaOS</a>.<pre>sudo apt update &amp;&amp; sudo apt install -y curl</pre></li>
-    <li>${t('Open het opgegeven lokale adres, maak een account aan en installeer Crafty via de appwinkel. Open Crafty, wijzig het initiële wachtwoord en maak een Minecraftserver aan.','Open the local address shown, create an account and install Crafty from the app store. Open Crafty, change the initial password and create a Minecraft server.')}</li></ol></details>`
   for(const [i,p] of projects.entries()){
     const next=projects[(i+1)%projects.length]
     page(projectLink(p),p.title[lang],p.summary[lang],`<article class="wrap blockspace">
@@ -140,7 +136,7 @@ ${extra}
       <div class="split project"><div><h1>${p.title[lang]}<span>.</span></h1><p>${p.summary[lang]}</p>${tags(p.tags)}</div>${artwork(p.id)}</div>
       <div class="flow">${p.flow.map(label=>`<span>${label.split('|')[lang]||label}</span>`).join(icon('arrow'))}</div>
       <div class="prose">${p.sections.map(a=>`<h2>${a[lang]}</h2><p>${a[lang+2]}</p>`).join('\n')}
-${i===0?guide:''}
+
       <a class="btn secondary" href="${projectLink(next)}">${t('Volgend project','Next project')} · ${next.title[lang]} ${icon('arrow')}</a></div>
     </article>${cta}`,1)
   }
