@@ -1,3 +1,5 @@
+if (window.L) {
+document.getElementById('kaart').replaceChildren()
 const kaart = L.map("kaart").setView([51.3478, 4.6822], 13);
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
     maxZoom: 19,
@@ -5,7 +7,7 @@ L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
 }).addTo(kaart);
 
 const logo = L.icon({
-    iconUrl: "/images/svg.svg",
+    iconUrl: new URL("../images/svg.svg", document.currentScript.src).href,
     iconSize: [48, 48],
     iconAnchor: [24, 24],
     popupAnchor: [0, -26]
@@ -13,7 +15,6 @@ const logo = L.icon({
 
 L.marker([51.3478, 4.6822], {icon: logo})
     .addTo(kaart)
-    .bindPopup("Sint-Lenaarts")
     .openPopup();
 
 const polygon = L.polygon([
@@ -63,3 +64,5 @@ const polygon = L.polygon([
     color: "#fbbf24",
     weight: 2
     }).addTo(kaart);
+
+}

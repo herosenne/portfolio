@@ -1,19 +1,6 @@
-
-fetch('https://meme-api.com/gimme').then(response => {
-            if (response.ok) 
-            {
-                return response.json();
-            }
-            else
-            {
-                return Promise.reject(response.status);
-            }
-            }).then(data => {
-                const rMeme = data[Math.floor(Math.random() * data.length)];
-                document.getElementById("meme-foto").src = data.url;
-                
-            }).catch(fout => 
-            {
-            document.getElementById("melding-404").textContent = "De foto kon niet wordenopgehaald. Probeer het later opnieuw.";
-            console.error("Fout bij het ophalen: " + fout);
-            });
+const jokes = [
+  'De server draait. Nu de pagina nog.',
+  'Ik heb de server opnieuw opgestart. De pagina is nog steeds zoek.',
+  'Zelfs mijn AI-assistent kon deze pagina niet vinden.'
+]
+document.querySelector('#joke').textContent = jokes[Math.floor(Math.random() * jokes.length)]

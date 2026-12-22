@@ -1,1 +1,8 @@
-@import "tailwindcss";
+@import "tailwindcss" source(none);
+@source "../*.html";
+@source "../en/*.html";
+@theme {
+  --color-surface: #122426;
+  --color-accent: #ebb17d;
+  --color-edge: #8c593b;
+}

@@ -1,47 +1,52 @@
 {
   "projecten": [
     {
-      "title": "CasaOS / Crafty",
-      "samenvatting": "Dit project dient voor het creëren van een Minecraft server. Door gebruik te maken van de debian cli waarop CasaOs draait. Op CasaOs draait de applicatie crafty die het aanmaken van minecraft severs zeer gemakkelijk maakt. Zo dat als je een minecraft server maakt dit gemakkelijk aan te maken is en te delen. ",
-      "afbeelding": "images/crafty.jpg",
-      "alt": "Foto van crafty",
-      "link": "project-debian.html"
-    },
-    
-    {
-      "title": "Ai assistent",
-      "samenvatting": "Dit  project dient als assistent tijdens het school werk. Door te zeggen hey kan je even kijken op mijn scherm kijk de AI op je scherm en zegt die wat er miss is. Ook als je vraagt hey open dit opent die dat. Ook kan die dingen op zoeken en geeft en verteld die jou dan het antwoord door te praten.",
-      "afbeelding": "images/ai.jpg",
-      "alt": "JARVIS",
-      "link": "project-ai-assistent.html"
+      "id": "debian",
+      "tags": ["Debian", "CasaOS", "Crafty"],
+      "title": ["Minecraftserver", "Minecraft server"],
+      "summary": ["Een eigen Minecraftserver die ik vanaf een andere pc beheer via het dashboard van Crafty.", "A self-hosted Minecraft server that I manage from another computer through the Crafty dashboard."],
+      "flow": ["Debian", "CasaOS", "Crafty", "Minecraft"],
+      "sections": [
+        ["Waarom zonder desktop?", "Why skip the desktop?", "Ik wilde zo veel mogelijk geheugen en rekenkracht overhouden voor Minecraft. Daarom installeerde ik Debian zonder grafische desktop. Voor het dagelijkse beheer wilde ik wel een grafische interface.", "I wanted to leave as much memory and processing power as possible for Minecraft, so I installed Debian without a desktop. I still wanted a visual interface for everyday management."],
+        ["Beheer op afstand", "Remote management", "Via CasaOS kan ik vanaf een andere computer in mijn netwerk applicaties installeren. Daar koos ik Crafty voor het beheer van Minecraft. In het dashboard zie ik welke servers draaien, hoeveel spelers online zijn en waar ik plugins kan toevoegen.", "CasaOS lets me install applications from another computer on my network. I chose Crafty for Minecraft. Its dashboard shows running servers and player counts and lets me add plugins."],
+        ["Wat ik eruit haal", "What I learned", "Ik gebruik de terminal voor systeemonderhoud en de browser voor spelbeheer. Die verdeling maakt het makkelijker om een probleem te lokaliseren. Als het dashboard bereikbaar is maar het spel niet start, kijk ik eerst naar de serverlog in Crafty.", "I use the terminal for system maintenance and the browser for game management. This helps me narrow down issues. If the dashboard is available but the game will not start, I check the server log in Crafty first."]
+      ]
     },
     {
-      "title": "Site voor data analyse",
-      "samenvatting": "Dit project diende voor mijn stage plaats. Ze wilde een manier om te zien hoeveel mensen er binnen en buitenkomen in hun vesteging. Dit heb ik gedaan voor hun aan de hand van een website die de data bijhouden en hun ook een wekelijke mail stuurde.",
-      "afbeelding": "images/data-analyse.jpg",
-      "alt": "data analyse",
-      "link": "project-data-analyse.html"
+      "id": "data-analyse",
+      "tags": ["NAS", "Database", "Web"],
+      "title": ["Bezoekersanalyse", "Visitor analytics"],
+      "summary": ["Een dashboard en een wekelijkse e-mail voor PC-Yellow met het aantal bezoekers per dag.", "A dashboard and weekly email for PC-Yellow showing daily visitor counts."],
+      "flow": ["In / uit|In / out", "NAS", "Dashboard", "E-mail|Email"],
+      "sections": [
+        ["De vraag van PC-Yellow", "The brief from PC-Yellow", "Tijdens mijn stage wilde het team weten hoeveel mensen de vestiging binnenkwamen en verlieten. Welke dagen waren druk en wanneer was het juist rustig?", "During my internship the team wanted to know how many people entered and left the shop. Which days were busy and which were quiet?"],
+        ["Van telling naar overzicht", "From counts to a dashboard", "Ik richtte een NAS in met een databank en koppelde die aan een website. De website maakt het mogelijk om de inkomende en uitgaande aantallen per dag te vergelijken.", "I set up a database on a NAS and connected it to a website. The website lets the team compare daily entries and exits."],
+        ["Een wekelijks rapport", "A weekly report", "De wekelijkse e-mail vermeldt de drukste en rustigste dag. Zo krijgt het team de belangrijkste cijfers ook zonder het dashboard te openen. Ik laat hier de opbouw zien en houd de bedrijfsgegevens privé.", "The weekly email highlights the busiest and quietest days. The team can see the key figures without opening the dashboard. I share the design here while keeping company data private."]
+      ]
     },
     {
-      "title": "Thuis netwerk architectuur",
-      "samenvatting": "Met dit project neem ik een iets diepere kijk in mijn thuis netwerk. Om te laten zien dat het niet altijd duur hoeft te zijn om leuke en handige dingen te doen met je thuis netwerk. Ook leg ik uit waarom ik dit heb gedaan en waarom ik het op deze manier heb gedaan.",
-      "afbeelding": "images/netwerk.jpg",
-      "alt": "homelab",
-      "link": "project-homelab.html"
+      "id": "ai-assistent",
+      "tags": ["Ollama", "Qwen", "PowerShell"],
+      "title": ["AI-assistent", "AI assistant"],
+      "summary": ["Een spraakgestuurde assistent die meekijkt op mijn scherm en helpt bij schoolwerk.", "A voice assistant that can look at my screen and help me with coursework."],
+      "flow": ["Stem|Voice", "Scherm|Screen", "Qwen", "Spraak|Speech"],
+      "sections": [
+        ["Een vraag stellen tijdens het werken", "Asking questions while working", "Als ik vastloop bij een opdracht, wil ik mijn scherm kunnen laten bekijken zonder eerst alles over te typen. Ik vraag de assistent hardop om mee te kijken en krijg een gesproken antwoord.", "When I get stuck on an assignment, I want help without copying everything on screen. I can ask the assistant to take a look and hear its reply."],
+        ["Modellen beheren met Ollama", "Managing models with Ollama", "Ik gebruik Ollama om modellen via PowerShell op mijn computer te laden. Zo kan ik verschillende modellen uitproberen zonder telkens de hele toepassing aan te passen.", "I use Ollama to load models on my computer through PowerShell. This lets me try different models without rewriting the entire application."],
+        ["Twee varianten van Qwen", "Two Qwen variants", "Ik gebruik een algemeen Qwen-model voor vragen en een coder-variant voor programmeerwerk. De assistent kan ook een toepassing openen of informatie opzoeken. Voor een programmeervraag controleer ik het voorstel door de code zelf te testen.", "I use a general Qwen model for questions and a coding variant for programming. The assistant can also open an application or look up information. For coding questions I check suggestions by testing the code myself."]
+      ]
     },
     {
-      "title": "Project 5",
-      "samenvatting": "Aan dit project wordt gewerkt.",
-      "afbeelding": "images/placeholder.png",
-      "alt": "Foto van project5",
-      "link": "project5.html"
-    },
-    {
-      "title": "Project 6",
-      "samenvatting": "Aan dit project wordt gewerkt.",
-      "afbeelding": "images/placeholder.png",
-      "alt": "Foto van project6",
-      "link": "project6.html"
+      "id": "homelab",
+      "tags": ["LAN", "Hardware", "Linux"],
+      "title": ["Mijn thuisnetwerk", "My home network"],
+      "summary": ["Hoe ik mijn thuisnetwerk gebruik om met servers te experimenteren met een beperkt budget.", "How I use my home network to experiment with servers on a budget."],
+      "flow": ["Pc|PC", "LAN", "Server", "Crafty"],
+      "sections": [
+        ["Klein beginnen", "Starting small", "Met mijn thuisnetwerk wil ik ontdekken hoeveel ik met een beperkt budget zelf kan doen. Mijn Minecraftserver is een praktisch voorbeeld. Ik gebruik één computer voor de server en een andere om hem te beheren.", "I use my home network to see what I can do on a small budget. My Minecraft server is a practical example. I run the server on one computer and manage it from another."],
+        ["Het pad van een verbinding", "Following a connection", "Het schema volgt een beheersessie binnen het lokale netwerk. Vanuit de browser op mijn pc ga ik naar het lokale adres van de server. Daar open ik het dashboard van Crafty. De echte adressen en mijn plattegrond laat ik weg.", "The diagram follows a management session on the local network. From my PC browser I visit the local address of the server and open the Crafty dashboard. I keep real addresses and floor plans private."],
+        ["Hoe ik een storing onderzoek", "How I troubleshoot", "Als een pagina niet opent, controleer ik eerst de netwerkverbinding van mijn pc. Daarna kijk ik of de server bereikbaar is en of de juiste toepassing draait. Zo kan ik de netwerkverbinding en de toepassing afzonderlijk testen.", "If a page fails to open, I check my PC connection first. Then I check whether the server is reachable and the application is running. This lets me test connectivity and the application separately."]
+      ]
     }
   ]
 }

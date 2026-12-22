@@ -1,156 +1,88 @@
 <!DOCTYPE html>
 <html lang="nl-BE">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Senne Van Ginckel - Home pagina</title>
-    <meta name="description" content="Dit is de home pagina kom hier meer te weten over Senne Van Ginckel">
-
-    <link rel="canonical" href="https://senne-van-ginckel.netlify.app/">
-
-    <meta property="og:type" content="website">
-    <meta property="og:locale" content="nl_BE">
-    <meta property="og:site_name" content="Senne Van Ginckel">
-    <meta property="og:title" content="Senne Van Ginckel - Home pagina">
-    <meta property="og:description" content="Neem contact met me op.">
-    <meta property="og:url" content="https://senne-van-ginckel.netlify.app/">
-    <meta property="og:image" content="https://senne-van-ginckel.netlify.app/images/foto-kleiner.jpg">
-    <meta property="og:image:alt" content="Senne Van Ginckel, selfie">
-
-    <script type="application/ld+json">
-        {
-            "@context": "https://schema.org",
-            "@type": "Person",
-            "name": "Senne Van Ginckel",
-            "url": "https://senne-van-ginckel.netlify.app/",
-            "jobTitle": "Student systeem- en netwerkbeheer",
-            "affiliation": {
-                "@type": "CollegeOrUniversity",
-                "name": "AP Hogeschool"
-            },
-            "knowsAbout": ["netwerkbeheer", "webservers", "webtechnologie"],
-            "sameAs": ["https://github.com/herosenne/portfolio"]
-        }
-    </script>
-
-    <link rel="icon" type="image/x-icon" href="images/site-logo.ico">
-    <link rel="stylesheet" href="css/tailwind.css">
-    <link rel="stylesheet" href="css/style.css">
-    <script defer src="js/script.js"></script>
-
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student systeem- en netwerkbeheer | Senne Van Ginckel</title>
+  <meta name="description" content="Ik bouw en beheer servers, experimenteer met mijn thuisnetwerk en automatiseer dagelijkse taken. Ik studeer aan AP Hogeschool in Antwerpen.">
+  <link rel="canonical" href="https://senne-van-ginckel.netlify.app/">
+  <link rel="alternate" hreflang="nl-BE" href="https://senne-van-ginckel.netlify.app/">
+  <link rel="alternate" hreflang="en" href="https://senne-van-ginckel.netlify.app/en/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="nl_BE">
+  <meta property="og:site_name" content="Senne Van Ginckel">
+  <meta property="og:title" content="Student systeem- en netwerkbeheer | Senne Van Ginckel">
+  <meta property="og:description" content="Ik bouw en beheer servers, experimenteer met mijn thuisnetwerk en automatiseer dagelijkse taken. Ik studeer aan AP Hogeschool in Antwerpen.">
+  <meta property="og:url" content="https://senne-van-ginckel.netlify.app/">
+  <meta property="og:image" content="https://senne-van-ginckel.netlify.app/images/share.jpg">
+  <meta property="og:image:alt" content="Senne Van Ginckel · Student systeem- en netwerkbeheer">
+  <link rel="icon" type="image/svg+xml" href="images/logo-svg.svg">
+  <noscript><style>@media(max-width:820px){.bar{flex-wrap:wrap}#nav{display:flex;position:static;order:3;flex-wrap:wrap;width:100%;gap:16px;padding:0;background:none;box-shadow:none}#menu,#theme{display:none}}</style></noscript>
+  <script>
+    try {
+      const saved = JSON.parse(localStorage.getItem('themePreference') || 'null')
+      localStorage.removeItem('theme')
+      const valid = saved && ['light', 'dark'].includes(saved.theme) && saved.expires > Date.now()
+      if (!valid) localStorage.removeItem('themePreference')
+      document.documentElement.dataset.theme = valid ? saved.theme : sessionStorage.getItem('theme') || 'dark'
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="css/tailwind.css">
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/script.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Senne Van Ginckel","url":"https://senne-van-ginckel.netlify.app/","jobTitle":"Student systeem- en netwerkbeheer","affiliation":{"@type":"CollegeOrUniversity","name":"AP Hogeschool"},"sameAs":["https://github.com/herosenne","https://linkedin.com/in/senne-van-ginckel-29a315447"]}</script>
 </head>
-<body>
-    <a href="#inhoud" class="sr-only focus:not-sr-only focus:absolute">Ga naar de inhoud</a>
-    <div class="flex flex-col gap-3 ">
-
-        <header class="flex gap-3 py-4 border-b border-gray-200 items-center flex-row justify-between">
-            <a href="index.html"><img src="images/site-logo.ico" alt="Dit is het logo van de site van de webiste" height="50" width="50" class="bg-[#8C593B] text-amber-200 border border-amber-400/40 rounded-lg  ml-4"></a>
-
-            <input type="checkbox" id="menu-knop" class="peer sr-only"/>
-            <label for="menu-knop" class="bg-amber-950 text-[#D9A87E] border border-[#D9A87E] px-3 py-2 rounded-lg hover:bg-[#8C7D7B] hover:px-4 hover:py-3 md:hidden">Menu</label>
-
-            <nav class="hidden w-full peer-checked:block md:block md:w-auto">
-                <ul class="flex flex-wrap gap-x-6 gap-y-2">
-
-                    <li><a href="index.html" aria-current="page"  class="bg-[#8C593B] text-[#3B2B06] border border-[#D9A87E] px-3 py-2 rounded-lg hover:bg-[#8C7D7B]  hover:px-4 hover:py-3 ">Home</a></li>
-
-                    <li><a href="portfolio.html" class="bg-[#D9A87E] text-[#3B2B06] border border-[#8C593B] px-3 py-2 rounded-lg hover:bg-[#8C7D7B]  hover:px-4 hover:py-3 ">Portfolio</a></li>
-
-                    <li><a href="contact.html" class="bg-[#D9A87E] text-[#3B2B06] border border-[#8C593B] px-3 py-2 rounded-lg hover:bg-[#8C7D7B] hover:px-4 hover:py-3" >Contact</a></li>
-                </ul>
-            </nav>
-
-            <a href="https://github.com/herosenne" target="_blank"><img src="images/github.ico" alt="Dit is een link naar mijn github pagina" height="50" width="50" class="bg-[#8C593B] text-amber-200 border border-amber-400/40 rounded-lg mr-4"></a>
-        </header>
-
-        <main id="inhoud" class="grid grid-cols-4 md:grid-cols-8 gap-4 p-4 max-w-7xl mx-auto">
-
-            <aside class="col-span-4 md:col-span-2 "> 
-                <img src="images/foto.jpg" alt="Foto van Senne Van Ginckel" class="border shadow shadow-amber-400/40 border-[#8C593B] rounded-lg">
-            </aside>
-
-            <section class="col-span-4 md:col-span-6 p-4 text-left">
-                <h1 class="text-gray-200 text-4xl">Student systeem en netwerkbeheerder</h1>
-                <h1 class="text-4xl text-[#D9A87E]">Senne Van Ginckel </h1>
-                <p class="text-gray-200 pt-4">Ik vind het geweldig om aan servers te knuteselen,</p>
-                <p class="text-gray-200 ">internet aansluiting te leggen, te configureren en server in te stellen.</p>
-                <p class="text-gray-200 pb-4">Veel kijk plezier op mijn portfolio, bij vragen neem contact op.</p>
-                <a href="contact.html" class="bg-[#D9A87E] text-[#3B2B06] border border-[#8C593B] px-4 py-2 rounded-lg">Contacteer mij</a>
-            </section>
-            <section class="col-span-4 md:col-span-8 border-2 border-[#8C593B] bg-[#122426]/95 rounded-lg mt-4 p-4">
-                <h1 class="text-2xl text-gray-200">Traject</h1>
-                <p class="text-gray-200">Hier zie je het traject dat ik momenteel al heb afgelegt.</p>
-            </section>
-
-            <!-- <section class="col-span-4 border-2 border-amber-400/40 bg-white/80 rounded-lg mt-4 p-8">
-                <h1 class="text-2xl text-[#26120B] pb-4 text-center uppercase  ">applicatie en databeheer </h1>
-                <p class="text-gray-900 border-b border-[#26120B] pb-6 text-base/7">Applicatie en databeheer is de richting dat ik in het middelbaar heb gedaan. Dit was een traject van 2 jaar. Tijdens dit traject heb ik het eerst jaar alles gezien van HTML, CSS en Javascript. Het tweede jaar heb ik bootstrap en PHP gezien dit bouwde steeds verder op elkaar. Ook heb ik 1 jaar  netwerken gezien en  1 jaar hardware. Ook heb ik her eerst semester flowgorithem  gehad dit heeft mij de mindset van programmeren geleerd. Hier hebben we dan de komende 3 semesters op verder gebouwd met C#.</p>
-                <ul class="flex flex-wrap gap-x-1 gap-y-1 pt-4 text-sm">
-                    <li class="bg-[#26120B] text-white border border-gray-900 px-2 py-1 m-2 rounded-lg">HTML / PHP / JS / CSS</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Flowgoritm / C#</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Netwerken</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Hardware</li>
-                </ul>
-            </section> -->
-
-           <section class="col-span-4 border-2 border-[#8C593B] bg-[#122426]/95 rounded-lg mt-4 p-4">
-                <h1 class="text-3xl text-gray-200 pb-4 text-center uppercase ">Applicatie en databeheer</h1>
-                <p class="text-gray-200 border-b border-gray-200 pb-6 text-base/7">Applicatie en databeheer is de richting dat ik in het middelbaar heb gedaan. Dit was een traject van 2 jaar. Tijdens dit traject heb ik het eerst jaar alles gezien van HTML, CSS en Javascript. Het tweede jaar heb ik bootstrap en PHP gezien dit bouwde steeds verder op elkaar. Ook heb ik 1 jaar  netwerken gezien en  1 jaar hardware. Ook heb ik her eerst semester flowgorithem  gehad dit heeft mij de mindset van programmeren geleerd. Hier hebben we dan de komende 3 semesters op verder gebouwd met C#.</p>
-                <ul class="flex flex-wrap gap-x-1 gap-y-1 pt-4 text-sm">
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">HTML / PHP / JS / CSS</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Flowgoritm / C#</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Netwerken</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Hardware</li>
-                </ul>
-            </section>
-
-            <section class="col-span-4 border-2 border-[#8C593B] bg-[#122426]/95 rounded-lg mt-4 p-4">
-                <h1 class="text-3xl text-gray-200 pb-4 text-center uppercase ">Systeem en netwerkbeheer</h1>
-                <p class="text-gray-200 border-b border-gray-200 pb-6 text-base/7">Systeem- en netwerkbeheer is het traject dat ik nu volg. Hierin leer ik de volledige IT-infrastructuur van een organisatie ontwerpen, bouwen, onderhouden en beveiligen. Ik start met hardware en besturingssystemen (Windows Server en Linux), en bouw daarop verder met serverinstallatie, Active Directory en scripting via PowerShell en Bash. Daarnaast ga ik ook leren over computernetwerken, zoals IP-planning, switches en routers configureren, VLAN's en VPN's. Hopelijk rond ik dit traject goed af.</p>
-                <ul class="flex flex-wrap gap-x-1 gap-y-1 pt-4 text-sm">
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Python</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Windows Server</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Linux</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Tailwind</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Cisco</li>
-                </ul>
-            </section>
-
-            <section class="col-span-4 border-2 border-[#8C593B] bg-[#122426]/95 rounded-lg mt-4 p-4 ">
-                <h1 class="text-3xl text-gray-200 pb-4 text-center uppercase">Vrijwilligerswerk / studentenjob</h1>
-                <p class="text-gray-200 border-b border-gray-200 pb-6 text-base/7">Vrijwilligerswerk en studentenjob, tijdens mijn vrijwilligerswerk heb ik op een jongen leeftijd al goed leren communiceren op de werkvloer ik heb dit gedaan vanaf mijn 13-16. Dit heb ik gedaan omdat ik wauw werken maar dit nog niet mocht. Op mijn studenjob wat ik verder heb gedaan op de plaats van vrijwilligers werk. Heb ik leren paraat te staan voor als ik zou moeten invallen. Ook heb ik mee mogen helpen met problemen op te lossen. Ook moest ik schakelen tussen verschillende afdelingen. Ook heb ik grenzen leren stellen dat ik niet te veel doe tegelijk.</p>
-                <ul class="flex flex-wrap gap-x-1 gap-y-1 pt-4 text-sm">
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Communicatie</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Paraatheid</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Probleemoplossen denken</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Schakelen</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Begrenzend werken</li>
-                </ul>
-            </section>
-            <section class="col-span-4 border-2 border-[#8C593B] bg-[#122426]/95 rounded-lg mt-4 p-4 ">
-                <h1 class="text-3xl text-gray-200 pb-4 text-center uppercase">Stage PC-yellow</h1>
-                <p class="text-gray-200 border-b border-gray-200 pb-6 text-base/7">Tijdens mijn stage bij de PC-Yellow heb ik leren meewerken in een bedrijf. Hier heb ik reparaties leren doen op alles lij toestellen. Zoals gsm reparaties, laptop reparaties, desktop reparaties, reparaties van all-in one pc's en data analyses. Ook voor mijn stage plaats heb ik een eind opdracht gekregen voor een NAS in te richten met daar op een databank. Deze databank moest ik hangen aan een website die dan data analyses deed op deze data zo dat het bedrijf het ingaand en uitgaand verkeer zien en kregen ze ook een mail van hun beste en slechtst dag. </p>
-                <ul class="flex flex-wrap gap-x-1 gap-y-1 pt-4 text-sm">
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Reparatie gsm</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Reparatie laptop</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Reparatie desktop</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Reparatie all in one pc</li>
-                    <li class="bg-white/40 border border-gray-900 px-2 py-1 m-2 rounded-lg">Data analyse</li>
-                </ul>
-            </section>
-
-        </main>
-
-        <footer class="flex flex-row gap-3 border-t border-gray-200 items-center justify-between p-2 bg-slate-950/60 ">
-            <div class="ml-4">
-                <p class="text-[#D9A87E]">Senne Van Ginckel</p>
-                <p class="text-slate-400 text-xs">Portfolio</p>
-            </div>
-            <a href="contact.html" class="px-3 py-2 rounded-lg hover:border hover:border-amber-400/40  text-[#D9A87E] hover:px-4 hover:py-3">Mail mij</a>
-            <p class="text-[#D9A87E] text-sm mr-4 py-6"> &copy; <span data-jaar>2026</span></p>
-        </footer>
-
+<body id="top">
+<a class="skip" href="#inhoud">Ga naar de inhoud</a>
+<header><div class="wrap bar">
+  <a class="brand" href="index.html"><span><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l7 7-7 7m9-1h7"/></svg></span>Senne Van Ginckel</a>
+  <nav id="nav" aria-label="Hoofdnavigatie">
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="portfolio.html" >Projecten</a>
+    <a href="index.html#traject" >Traject</a>
+    <a href="contact.html" >Contact</a>
+  </nav>
+  <div class="tools">
+    <a href="en/index.html" hreflang="en" aria-label="English">EN</a>
+    <button id="theme" aria-label="Licht thema" aria-pressed="false"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.5 1.5m13 13L20 20M4 20l1.5-1.5m13-13L20 4"/></svg><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 0 1 11 3a9 9 0 1 0 10 10Z"/></svg></button>
+    <a class="gh" href="https://github.com/herosenne" aria-label="GitHub" target="_blank" rel="noopener noreferrer"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 22v-4c-4 1-4-2-6-2m12 6v-4c0-1-.3-1.8-1-2.2 4-.5 7-2 7-6.8 0-1.6-.6-3-1.6-4 .2-.8.3-2-.2-3-1.6 0-3 .8-4 1.4a14 14 0 0 0-6.4 0C7.6 2.7 6 2 4.8 2c-.5 1-.4 2.2-.2 3A5.7 5.7 0 0 0 3 9c0 4.8 3 6.3 7 6.8-.7.4-1 1.2-1 2.2"/></svg></a>
+    <button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="nav"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</div></header>
+<main id="inhoud">
+  <section class="hero"><div class="wrap intro">
+    <div class="copy">
+      <h1>Senne<br>Van Ginckel<span>.</span></h1>
+      <h2>Student systeem- en netwerkbeheer</h2><p>Ik bouw en beheer servers, experimenteer met mijn thuisnetwerk en automatiseer dagelijkse taken. Ik studeer aan AP Hogeschool in Antwerpen.</p>
+      <div class="actions"><a class="btn" href="portfolio.html">Bekijk projecten <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
     </div>
-
-</body>
-</html>
+    <div class="visual"><svg class="traces" aria-hidden="true" viewBox="0 0 780 460" fill="none" stroke="currentColor"><g transform=""><path opacity=".5" d="M138 45 H142 l55 64 H390"/><circle cx="138" cy="45" r="3" fill="currentColor"/><path opacity=".5" d="M75 91 H154 l55 48 H390"/><circle cx="75" cy="91" r="3" fill="currentColor"/><path opacity=".5" d="M31 137 H166 l55 32 H390"/><circle cx="31" cy="137" r="3" fill="currentColor"/><path opacity=".5" d="M116 183 H178 l55 16 H390"/><circle cx="116" cy="183" r="3" fill="currentColor"/><path opacity=".5" d="M8 229 H190 l55 0 H390"/><circle cx="8" cy="229" r="3" fill="currentColor"/><path opacity=".5" d="M90 275 H178 l55 -16 H390"/><circle cx="90" cy="275" r="3" fill="currentColor"/><path opacity=".5" d="M20 321 H166 l55 -32 H390"/><circle cx="20" cy="321" r="3" fill="currentColor"/><path opacity=".5" d="M119 367 H154 l55 -48 H390"/><circle cx="119" cy="367" r="3" fill="currentColor"/><path opacity=".5" d="M76 413 H142 l55 -64 H390"/><circle cx="76" cy="413" r="3" fill="currentColor"/></g><g transform="rotate(180 390 230)"><path opacity=".5" d="M138 45 H142 l55 64 H390"/><circle cx="138" cy="45" r="3" fill="currentColor"/><path opacity=".5" d="M75 91 H154 l55 48 H390"/><circle cx="75" cy="91" r="3" fill="currentColor"/><path opacity=".5" d="M31 137 H166 l55 32 H390"/><circle cx="31" cy="137" r="3" fill="currentColor"/><path opacity=".5" d="M116 183 H178 l55 16 H390"/><circle cx="116" cy="183" r="3" fill="currentColor"/><path opacity=".5" d="M8 229 H190 l55 0 H390"/><circle cx="8" cy="229" r="3" fill="currentColor"/><path opacity=".5" d="M90 275 H178 l55 -16 H390"/><circle cx="90" cy="275" r="3" fill="currentColor"/><path opacity=".5" d="M20 321 H166 l55 -32 H390"/><circle cx="20" cy="321" r="3" fill="currentColor"/><path opacity=".5" d="M119 367 H154 l55 -48 H390"/><circle cx="119" cy="367" r="3" fill="currentColor"/><path opacity=".5" d="M76 413 H142 l55 -64 H390"/><circle cx="76" cy="413" r="3" fill="currentColor"/></g></svg><div class="portrait">
+      <img src="images/senne.webp" alt="Senne Van Ginckel" width="880" height="880" fetchpriority="high">
+      <span class="location"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"/></svg> Sint-Lenaarts, BE</span>
+    </div></div>
+  </div></section>
+  <section class="skills" aria-label="Vaardigheden"><ul class="wrap">
+    <li><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5l7 7-7 7m9-1h7"/></svg>Linux</li><li><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h18v7H3zM3 14h18v7H3zM7 6.5h.2M7 17.5h.2M16 6.5h2M16 17.5h2"/></svg>Windows Server</li><li><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2h6v6H9zM2 16h6v6H2zM16 16h6v6h-6zM12 8v4M5 16v-4h14v4"/></svg>Netwerken</li><li><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7l-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg>Python</li><li><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></svg>Hardware</li>
+  </ul></section>
+  <section class="wrap blockspace">
+    <div class="row heading"><h2>Uitgelichte projecten</h2><a href="portfolio.html">Alle projecten <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
+    <div class="cards"><article class="card" data-id="debian">
+    <a href="project-debian.html"><div class="art debian" aria-hidden="true"><svg class="traces" aria-hidden="true" viewBox="0 0 780 460" fill="none" stroke="currentColor"><g transform=""><path opacity=".5" d="M138 45 H142 l55 64 H390"/><circle cx="138" cy="45" r="3" fill="currentColor"/><path opacity=".5" d="M75 91 H154 l55 48 H390"/><circle cx="75" cy="91" r="3" fill="currentColor"/><path opacity=".5" d="M31 137 H166 l55 32 H390"/><circle cx="31" cy="137" r="3" fill="currentColor"/><path opacity=".5" d="M116 183 H178 l55 16 H390"/><circle cx="116" cy="183" r="3" fill="currentColor"/><path opacity=".5" d="M8 229 H190 l55 0 H390"/><circle cx="8" cy="229" r="3" fill="currentColor"/><path opacity=".5" d="M90 275 H178 l55 -16 H390"/><circle cx="90" cy="275" r="3" fill="currentColor"/><path opacity=".5" d="M20 321 H166 l55 -32 H390"/><circle cx="20" cy="321" r="3" fill="currentColor"/><path opacity=".5" d="M119 367 H154 l55 -48 H390"/><circle cx="119" cy="367" r="3" fill="currentColor"/><path opacity=".5" d="M76 413 H142 l55 -64 H390"/><circle cx="76" cy="413" r="3" fill="currentColor"/></g><g transform="rotate(180 390 230)"><path opacity=".5" d="M138 45 H142 l55 64 H390"/><circle cx="138" cy="45" r="3" fill="currentColor"/><path opacity=".5" d="M75 91 H154 l55 48 H390"/><circle cx="75" cy="91" r="3" fill="currentColor"/><path opacity=".5" d="M31 137 H166 l55 32 H390"/><circle cx="31" cy="137" r="3" fill="currentColor"/><path opacity=".5" d="M116 183 H178 l55 16 H390"/><circle cx="116" cy="183" r="3" fill="currentColor"/><path opacity=".5" d="M8 229 H190 l55 0 H390"/><circle cx="8" cy="229" r="3" fill="currentColor"/><path opacity=".5" d="M90 275 H178 l55 -16 H390"/><circle cx="90" cy="275" r="3" fill="currentColor"/><path opacity=".5" d="M20 321 H166 l55 -32 H390"/><circle cx="20" cy="321" r="3" fill="currentColor"/><path opacity=".5" d="M119 367 H154 l55 -48 H390"/><circle cx="119" cy="367" r="3" fill="currentColor"/><path opacity=".5" d="M76 413 H142 l55 -64 H390"/><circle cx="76" cy="413" r="3" fill="currentColor"/></g></svg><svg viewBox="0 0 420 200" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"><g transform="translate(0 64)"><path d="M144 56l64-30 70 30v28l-64 31-70-31Z" fill="#152829"/><path d="M144 56l70 31 64-31m-64 31v28M156 73l20 9m11 5 1 .5m8 3.5 1 .5M229 87v12m9-16v12m9-16v12m9-16v12"/></g><g transform="translate(0 32)"><path d="M144 56l64-30 70 30v28l-64 31-70-31Z" fill="#152829"/><path d="M144 56l70 31 64-31m-64 31v28M156 73l20 9m11 5 1 .5m8 3.5 1 .5M229 87v12m9-16v12m9-16v12m9-16v12"/></g><g transform="translate(0 0)"><path d="M144 56l64-30 70 30v28l-64 31-70-31Z" fill="#152829"/><path d="M144 56l70 31 64-31m-64 31v28M156 73l20 9m11 5 1 .5m8 3.5 1 .5M229 87v12m9-16v12m9-16v12m9-16v12"/></g></svg></div>
+    <div class="cardbody"><h3>Minecraftserver <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+    <p>Een eigen Minecraftserver die ik vanaf een andere pc beheer via het dashboard van Crafty.</p><ul class="tags"><li>Debian</li><li>CasaOS</li><li>Crafty</li></ul></div></a></article>
+<article class="card" data-id="data-analyse">
+    <a href="project-data-analyse.html"><div class="art data-analyse" aria-hidden="true"><svg class="traces" aria-hidden="true" viewBox="0 0 780 460" fill="none" stroke="currentColor"><g transform=""><path opacity=".5" d="M138 45 H142 l55 64 H390"/><circle cx="138" cy="45" r="3" fill="currentColor"/><path opacity=".5" d="M75 91 H154 l55 48 H390"/><circle cx="75" cy="91" r="3" fill="currentColor"/><path opacity=".5" d="M31 137 H166 l55 32 H390"/><circle cx="31" cy="137" r="3" fill="currentColor"/><path opacity=".5" d="M116 183 H178 l55 16 H390"/><circle cx="116" cy="183" r="3" fill="currentColor"/><path opacity=".5" d="M8 229 H190 l55 0 H390"/><circle cx="8" cy="229" r="3" fill="currentColor"/><path opacity=".5" d="M90 275 H178 l55 -16 H390"/><circle cx="90" cy="275" r="3" fill="currentColor"/><path opacity=".5" d="M20 321 H166 l55 -32 H390"/><circle cx="20" cy="321" r="3" fill="currentColor"/><path opacity=".5" d="M119 367 H154 l55 -48 H390"/><circle cx="119" cy="367" r="3" fill="currentColor"/><path opacity=".5" d="M76 413 H142 l55 -64 H390"/><circle cx="76" cy="413" r="3" fill="currentColor"/></g><g transform="rotate(180 390 230)"><path opacity=".5" d="M138 45 H142 l55 64 H390"/><circle cx="138" cy="45" r="3" fill="currentColor"/><path opacity=".5" d="M75 91 H154 l55 48 H390"/><circle cx="75" cy="91" r="3" fill="currentColor"/><path opacity=".5" d="M31 137 H166 l55 32 H390"/><circle cx="31" cy="137" r="3" fill="currentColor"/><path opacity=".5" d="M116 183 H178 l55 16 H390"/><circle cx="116" cy="183" r="3" fill="currentColor"/><path opacity=".5" d="M8 229 H190 l55 0 H390"/><circle cx="8" cy="229" r="3" fill="currentColor"/><path opacity=".5" d="M90 275 H178 l55 -16 H390"/><circle cx="90" cy="275" r="3" fill="currentColor"/><path opacity=".5" d="M20 321 H166 l55 -32 H390"/><circle cx="20" cy="321" r="3" fill="currentColor"/><path opacity=".5" d="M119 367 H154 l55 -48 H390"/><circle cx="119" cy="367" r="3" fill="currentColor"/><path opacity=".5" d="M76 413 H142 l55 -64 H390"/><circle cx="76" cy="413" r="3" fill="currentColor"/></g></svg><svg viewBox="0 0 420 200" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"><rect x="134" y="46" width="152" height="103" rx="9" fill="#122426"/><path d="M134 66h152m-138-10h1m8 0h1m8 0h1m-15 58 26-18 25 9 28-24 13 7 23-11M154 132v-9m18 9v-17m18 17v-13m18 13v-16m18 16v-28m18 28v-22m18 22V95" /></svg></div>
+    <div class="cardbody"><h3>Bezoekersanalyse <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+    <p>Een dashboard en een wekelijkse e-mail voor PC-Yellow met het aantal bezoekers per dag.</p><ul class="tags"><li>NAS</li><li>Database</li><li>Web</li></ul></div></a></article>
+<article class="card" data-id="ai-assistent">
+    <a href="project-ai-assistent.html"><div class="art ai-assistent" aria-hidden="true"><svg class="traces" aria-hidden="true" viewBox="0 0 780 460" fill="none" stroke="currentColor"><g transform=""><path opacity=".5" d="M138 45 H142 l55 64 H390"/><circle cx="138" cy="45" r="3" fill="currentColor"/><path opacity=".5" d="M75 91 H154 l55 48 H390"/><circle cx="75" cy="91" r="3" fill="currentColor"/><path opacity=".5" d="M31 137 H166 l55 32 H390"/><circle cx="31" cy="137" r="3" fill="currentColor"/><path opacity=".5" d="M116 183 H178 l55 16 H390"/><circle cx="116" cy="183" r="3" fill="currentColor"/><path opacity=".5" d="M8 229 H190 l55 0 H390"/><circle cx="8" cy="229" r="3" fill="currentColor"/><path opacity=".5" d="M90 275 H178 l55 -16 H390"/><circle cx="90" cy="275" r="3" fill="currentColor"/><path opacity=".5" d="M20 321 H166 l55 -32 H390"/><circle cx="20" cy="321" r="3" fill="currentColor"/><path opacity=".5" d="M119 367 H154 l55 -48 H390"/><circle cx="119" cy="367" r="3" fill="currentColor"/><path opacity=".5" d="M76 413 H142 l55 -64 H390"/><circle cx="76" cy="413" r="3" fill="currentColor"/></g><g transform="rotate(180 390 230)"><path opacity=".5" d="M138 45 H142 l55 64 H390"/><circle cx="138" cy="45" r="3" fill="currentColor"/><path opacity=".5" d="M75 91 H154 l55 48 H390"/><circle cx="75" cy="91" r="3" fill="currentColor"/><path opacity=".5" d="M31 137 H166 l55 32 H390"/><circle cx="31" cy="137" r="3" fill="currentColor"/><path opacity=".5" d="M116 183 H178 l55 16 H390"/><circle cx="116" cy="183" r="3" fill="currentColor"/><path opacity=".5" d="M8 229 H190 l55 0 H390"/><circle cx="8" cy="229" r="3" fill="currentColor"/><path opacity=".5" d="M90 275 H178 l55 -16 H390"/><circle cx="90" cy="275" r="3" fill="currentColor"/><path opacity=".5" d="M20 321 H166 l55 -32 H390"/><circle cx="20" cy="321" r="3" fill="currentColor"/><path opacity=".5" d="M119 367 H154 l55 -48 H390"/><circle cx="119" cy="367" r="3" fill="currentColor"/><path opacity=".5" d="M76 413 H142 l55 -64 H390"/><circle cx="76" cy="413" r="3" fill="currentColor"/></g></svg><svg viewBox="0 0 420 200" stroke="currentColor" stroke-width="2.2" fill="none" stroke-linejoin="round" stroke-linecap="round"><g fill="#132326"><path transform="rotate(0 210 100)" d="M180 55V33m15 22V21m15 34V36m15 19V21m15 34V33"/><path transform="rotate(90 210 100)" d="M180 55V33m15 22V21m15 34V36m15 19V21m15 34V33"/><path transform="rotate(180 210 100)" d="M180 55V33m15 22V21m15 34V36m15 19V21m15 34V33"/><path transform="rotate(270 210 100)" d="M180 55V33m15 22V21m15 34V36m15 19V21m15 34V33"/><rect x="163" y="53" width="94" height="94" rx="10"/><rect x="173" y="63" width="74" height="74" rx="6"/><path d="M186 115l12-30 12 30m-20-10h16m12-20h14m-7 0v30m-7 0h14"/></g></svg></div>
+    <div class="cardbody"><h3>AI-assistent <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></h3>
+    <p>Een spraakgestuurde assistent die meekijkt op mijn scherm en helpt bij schoolwerk.</p><ul class="tags"><li>Ollama</li><li>Qwen</li><li>PowerShell</li></ul></div></a></article></div>
+  </section>
+  <section id="traject" class="wrap split blockspace"><div><div class="eyebrow">Opleiding en ervaring</div><h2>Mijn traject</h2></div><div class="timeline"><article><small>Nu · AP Hogeschool</small><h3>Systeem- en netwerkbeheer</h3><p>Ik leer IT-infrastructuur ontwerpen, opbouwen en beveiligen. Ik werk met Linux, Windows Server en scripts en verdiep me in switches, routers en VLAN’s.</p></article>
+<article><small>PC-Yellow</small><h3>Stage in IT-support</h3><p>Ik herstelde smartphones, laptops en desktops. Als eindopdracht koppelde ik een databank op een NAS aan een website die bezoekersaantallen analyseert.</p></article>
+<article><small>Secundair onderwijs</small><h3>Applicatie- en databeheer</h3><p>In twee jaar leerde ik websites bouwen met HTML, CSS, JavaScript en PHP. Ik programmeerde in C# en maakte kennis met hardware en netwerken.</p></article>
+<article><small>Werkervaring</small><h3>Vrijwilligerswerk en studentenjob</h3><p>Ik begon als vrijwilliger en bleef daarna als jobstudent. Op verschillende afdelingen leerde ik overleggen, bijspringen en prioriteiten stellen.</p></article></div></section>
+  <section class="wrap cta"><h2>Kan ik je met iets helpen?</h2><a class="btn" href="contact.html">Contacteer mij <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></section></main>
+<footer><div class="wrap row"><span>© <span data-jaar>2026</span> Senne Van Ginckel</span><a href="privacy.html">Privacy</a><a href="https://github.com/herosenne" target="_blank" rel="noopener noreferrer">GitHub <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="https://linkedin.com/in/senne-van-ginckel-29a315447" target="_blank" rel="noopener noreferrer">LinkedIn <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="#top" aria-label="Naar boven"><svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V4m-6 6 6-6 6 6"/></svg></a></div></footer>
+</body></html>
