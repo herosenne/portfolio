@@ -74,15 +74,20 @@ nav [aria-current]:after{content:'';position:absolute;bottom:5px;height:2px;left
 .heading a:hover,.actions a:not(.btn):hover,.back:hover{text-decoration:underline}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
 .card{border-radius:16px;overflow:hidden;background:var(--panel);border:1px solid var(--line);transition:transform .25s,border-color .25s,box-shadow .25s}
-.card:hover,.card:focus-within{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 16px 36px #0002}
-.card a,.cardbody{display:flex;flex-direction:column}
-.card a{height:100%}
+.card:has(a):hover,.card:focus-within{transform:translateY(-5px);border-color:var(--accent);box-shadow:0 16px 36px #0002}
+.card,.card a,.cardbody{display:flex;flex-direction:column}
+.card a{flex:1}
+.card[hidden]{display:none}
+.soon{align-self:flex-start;margin-top:18px;font:700 .82rem Space,sans-serif;color:var(--accent);display:flex;align-items:center;gap:8px}
+.soon:before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.project .project-meta{font-size:.92rem;color:var(--accent);margin-top:16px}
+.prose pre{padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
 .cardbody{padding:24px;flex:1}
 .card p{font-size:.94rem;margin:12px 0 22px;flex:1}
 .card svg:not(.art svg){color:var(--accent)}
 .art{aspect-ratio:2/1;background:radial-gradient(ellipse at center,#dfa56826,transparent 78%),#231f1c;color:#f7bc84;overflow:hidden}
-.art.data-analyse{color:#86e1d6;background:radial-gradient(ellipse at center,#56dace22,transparent 78%),#112d2e}
-.art.ai-assistent{color:#b4c5ff;background:radial-gradient(ellipse at center,#6081ea33,transparent 78%),#1c243a}
+.art.data-analyse,.art.hosting,.art.backup,.art.homelab{color:#86e1d6;background:radial-gradient(ellipse at center,#56dace22,transparent 78%),#112d2e}
+.art.ai-assistent,.art.automation,.art.active-directory{color:#b4c5ff;background:radial-gradient(ellipse at center,#6081ea33,transparent 78%),#1c243a}
 .art .traces{width:118%;color:inherit;opacity:.5}
 .art svg:last-child{width:100%;position:relative}
 .tags,.filters{display:flex;gap:8px;flex-wrap:wrap}

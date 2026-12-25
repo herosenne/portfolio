@@ -94,10 +94,13 @@ ${extra}
 <footer><div class="wrap row"><span>© <span data-jaar>2026</span> ${name}</span><a href="${here}privacy.html"${file==='privacy.html'?' aria-current="page"':''}>${t('Privacy','Privacy')}</a>${socials}<a href="#top" aria-label="${t('Naar boven','Back to top')}">${icon('up')}</a></div></footer>
 </body></html>\n`)
   }
-  const cards=projects.map((p,i)=>`<article class="card" data-id="${p.id}">
-    <a href="${projectLink(p)}">${artwork(p.id)}
-    <div class="cardbody"><h3>${p.title[lang]} ${icon('out')}</h3>
-    <p>${p.summary[lang]}</p>${tags(p.tags)}</div></a></article>`)
+  const cards=projects.map(p=>{
+    const content=`${artwork(p.id)}
+    <div class="cardbody"><h3>${p.title[lang]} ${p.sections?icon('out'):''}</h3>
+    <p>${p.summary[lang]}</p>${tags(p.tags.map(tag=>tag==='Netwerk'?t(tag,'Network'):tag))}
+    ${p.sections?'':'<span class="soon">'+t('Binnenkort','Coming soon')+'</span>'}</div>`
+    return `<article class="card" data-id="${p.id}">${p.sections?`<a href="${projectLink(p)}">${content}</a>`:content}</article>`
+  })
   const cta=`<section class="wrap cta"><h2>${t('Kan ik je met iets helpen?', 'Can I help you with anything?')}</h2><a class="btn" href="contact.html">${contact} ${icon('arrow')}</a></section>`
   const person={'@context':'https://schema.org','@type':'Person',name,url:base,jobTitle:role,affiliation:{'@type':'CollegeOrUniversity',name:'AP Hogeschool'},sameAs:[github,linkedin]}
   page('index.html',role,intro,`
@@ -122,31 +125,36 @@ ${extra}
   <section id="traject" class="wrap split blockspace"><div><div class="eyebrow">${t('Opleiding en ervaring','Education and experience')}</div><h2>${t('Mijn traject','My background')}</h2></div><div class="timeline">${timeline}</div></section>
   ${cta}`,0,`<script type="application/ld+json">${JSON.stringify(person)}</script>`)
 
-  const filters=[[all,''],[t('Servers en netwerken','Servers and networking'),'debian homelab'],['Web','data-analyse'],['AI','ai-assistent']]
-  const desc=t('Van een eigen server tot een dashboard voor mijn stageplaats. Ontdek hoe ik elk project heb aangepakt.','From a home server to a dashboard for my internship. Explore how I approached each project.')
+  const filters=[
+    [all,''],[t('Servers en netwerken','Servers and networking'),'debian active-directory homelab'],
+    ['Web','hosting'],[t('Data en AI','Data and AI'),'data-analyse ai-assistent'],
+    [t('Beveiliging','Security'),'backup siem'],[t('Automatisering','Automation'),'automation']
+  ]
+  const desc=t('Ontdek mijn Debian-server, lees hoe ik dit portfolio online zette en bekijk mijn plannen voor de volgende projecten.','Explore my Debian server, see how I published this portfolio and discover what I plan to build next.')
   page('portfolio.html',all,desc,`<section class="wrap blockspace">
     <h1>${t('Mijn projecten','My projects')}<span>.</span></h1><p>${desc}</p>
     <div class="filters" hidden>${filters.map(([label,ids])=>`<button aria-pressed="${!ids}" data-ids="${ids}">${label}</button>`).join('')}</div>
     <div class="cards" aria-live="polite">${cards.join('\n').replaceAll('h3>','h2>')}</div>
   </section>${cta}`,1,`<script defer src="${root}js/portfolio.js"></script>`)
-  for(const [i,p] of projects.entries()){
-    const next=projects[(i+1)%projects.length]
+  const published=projects.filter(p=>p.sections)
+  for(const [i,p] of published.entries()){
+    const next=published[(i+1)%published.length]
     page(projectLink(p),p.title[lang],p.summary[lang],`<article class="wrap blockspace">
       <a class="back" href="portfolio.html">← ${all}</a>
-      <div class="split project"><div><h1>${p.title[lang]}<span>.</span></h1><p>${p.summary[lang]}</p>${tags(p.tags)}</div>${artwork(p.id)}</div>
+      <div class="split project"><div><h1>${p.title[lang]}<span>.</span></h1><p>${p.summary[lang]}</p>${tags(p.tags)}${p.id==='debian'?`<p class="project-meta">Homelab · 2025 · ${t('Afgewerkt','Completed')}</p>`:''}</div>${artwork(p.id)}</div>
       <div class="flow">${p.flow.map(label=>`<span>${label.split('|')[lang]||label}</span>`).join(icon('arrow'))}</div>
       <div class="prose">${p.sections.map(a=>`<h2>${a[lang]}</h2><p>${a[lang+2]}</p>`).join('\n')}
 
       <a class="btn secondary" href="${projectLink(next)}">${t('Volgend project','Next project')} · ${next.title[lang]} ${icon('arrow')}</a></div>
     </article>${cta}`,1)
   }
-  const fields=[['voornaam',t('Voornaam','First name'),'given-name'],['achternaam',t('Achternaam','Last name'),'family-name'],['email',t('E-mailadres','Email address'),'email'],['onderwerp',t('Onderwerp','Subject')],['text',t('Bericht','Message')]]
+  const fields=[['voornaam',t('Voornaam','First name'),'given-name'],['achternaam',t('Achternaam (optioneel)','Last name (optional)'),'family-name'],['email',t('E-mailadres','Email address'),'email'],['onderwerp',t('Onderwerp','Subject')],['text',t('Bericht','Message')]]
   const lead=t('Kan ik je met iets helpen? Stuur me een bericht.','Can I help you with anything? Send me a message.')
   page('contact.html',contact,lead,`<section class="wrap blockspace">
     <h1>${contact}<span>.</span></h1><p>${lead}</p>
     <div class="split contact"><form method="post" name="contact" action="/${prefix}bedankt.html" data-netlify="true" netlify-honeypot="bot-field">
     <input type="hidden" name="form-name" value="contact"><input type="hidden" name="bot-field">
-    ${fields.map(([id,label,auto],i)=>`<label class="${i>1?'full':''}">${label}${i===4?'<textarea name="text" required rows="5"></textarea>':`<input type="${id==='email'?'email':'text'}" name="${id}" ${auto?'autocomplete="'+auto+'"':''} required>`}</label>`).join('\n')}
+    ${fields.map(([id,label,auto],i)=>`<label class="${i>1?'full':''}">${label}${i===4?'<textarea name="text" required rows="5"></textarea>':`<input type="${id==='email'?'email':'text'}" name="${id}" ${auto?'autocomplete="'+auto+'"':''}${id==='achternaam'?'':' required'}>`}</label>`).join('\n')}
     <button class="btn full">${t('Verstuur bericht','Send message')} ${icon('arrow')}</button>
     <p class="full form-privacy">${t('Je gegevens worden uitsluitend gebruikt om je bericht te behandelen en te beantwoorden.','Your details are used only to handle and reply to your message.')} <a href="privacy.html">${t('Lees de privacyverklaring','Read the privacy notice')}</a>.</p></form>
     <aside><h2>${icon('pin')} Sint-Lenaarts, ${t('België','Belgium')}</h2><div id="kaart" aria-label="Sint-Lenaarts"><a href="https://www.openstreetmap.org/#map=13/51.3478/4.6822">OpenStreetMap</a></div><div class="actions">${socials}</div></aside></div>
@@ -155,13 +163,13 @@ ${extra}
   <script defer src="${root}js/contact-kaart.js"></script>`)
   page('privacy.html',t('Privacyverklaring','Privacy notice'),t('Lees hoe ik op dit studentenportfolio omga met persoonsgegevens en browseropslag.','Learn how I handle personal data and browser storage on this student portfolio.'),`<article class="wrap blockspace privacy">
     <h1>${t('Privacyverklaring','Privacy notice')}<span>.</span></h1>
-    <p class="privacy-date">${t('Laatst bijgewerkt op 22 december 2026','Last updated on 22 December 2026')}</p>
+    <p class="privacy-date">${t('Laatst bijgewerkt op 25 december 2026','Last updated on 25 December 2026')}</p>
     <div class="prose">
       <h2>${t('Wie is verantwoordelijk?','Who is responsible?')}</h2>
       <p>${t('Ik ben Senne Van Ginckel, de beheerder van dit persoonlijke studentenportfolio en de verwerkingsverantwoordelijke voor de persoonsgegevens die ik via de website ontvang. Voor vragen over privacy kun je mij bereiken via het','I am Senne Van Ginckel, the owner of this personal student portfolio and the controller of the personal data I receive through this website. For privacy enquiries, you can reach me through the')} <a href="contact.html">${t('contactformulier','contact form')}</a>.</p>
 
       <h2>${t('Contactformulier','Contact form')}</h2>
-      <p>${t('Wanneer je mij een bericht stuurt, verwerk ik je voornaam, achternaam, e-mailadres, onderwerp en bericht om te weten wie mij contacteert en je vraag te kunnen behandelen en beantwoorden. Deze velden zijn verplichte onderdelen van het formulier. Zonder deze gegevens kun je via dit formulier geen bericht versturen. Deel bij voorkeur geen gevoelige persoonlijke informatie die voor je vraag niet nodig is.','When you send me a message, I process your first name, last name, email address, subject and message so I can identify who is contacting me, handle your enquiry and reply. These fields are required by the form. Without them you cannot send a message through this form. Please avoid including sensitive personal information that is unnecessary for your enquiry.')}</p>
+      <p>${t('Om het contactformulier te versturen, vul je je voornaam, e-mailadres, onderwerp en bericht in. Je achternaam is optioneel. Ik gebruik de gegevens die je invult om je vraag te behandelen en te beantwoorden. Deel bij voorkeur geen gevoelige persoonlijke informatie die voor je vraag niet nodig is.','To submit the contact form, enter your first name, email address, subject and message. Your last name is optional. I use the details you provide to handle your enquiry and reply. Please avoid including sensitive personal information that is unnecessary for your enquiry.')}</p>
       <p>${t('De rechtsgrond voor deze verwerking is mijn gerechtvaardigd belang om vragen over mijn portfolio te kunnen beantwoorden (artikel 6, lid 1, onder f van de AVG). Ik gebruik de inhoud van je bericht uitsluitend voor het behandelen en beantwoorden van je vraag. Ik gebruik de gegevens ook niet voor reclame, nieuwsbrieven of profilering.','The legal basis is my legitimate interest in responding to enquiries about my portfolio (Article 6(1)(f) GDPR). I use your message only to handle and reply to your enquiry. I do not use the data for advertising, newsletters or profiling.')}</p>
 
       <h2>${t('Bewaring en beveiliging','Retention and security')}</h2>
@@ -193,6 +201,14 @@ ${extra}
   <div class="meme">${artwork('debian')}<p id="joke">De server draait. Nu de pagina nog.</p></div></section>`,-1,'<script defer src="/js/404.js"></script>')
 }
 write('sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'  <url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n')
+
+// Keep old bookmarks working without publishing unfinished project pages.
+for(const prefix of ['', 'en/']){
+  for(const id of ['ai-assistent','homelab']){
+    const label=prefix?'All projects':'Alle projecten'
+    write(prefix+'project-'+id+'.html',`<!doctype html><html lang="${prefix?'en':'nl'}"><meta charset="utf-8"><title>${label}</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=portfolio.html"><a href="portfolio.html">${label}</a></html>\n`)
+  }
+}
 
 for(const id of [5,6]){
   write('project'+id+'.html','<!doctype html><html lang="nl"><meta charset="utf-8"><title>Projecten</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0;url=portfolio.html"><a href="portfolio.html">Bekijk alle projecten</a></html>\n')

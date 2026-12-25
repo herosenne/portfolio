@@ -41,7 +41,7 @@ try {
   await page.click('nav a[href="portfolio.html"]')
   await page.waitForSelector('.filters')
   assert.equal(await page.getAttribute('html','data-theme'),'light')
-  for(const [i,count] of [[1,2],[2,1],[3,1],[0,4]]){
+  for(const [i,count] of [[1,3],[2,1],[3,2],[4,2],[5,1],[0,9]]){
     await page.locator('.filters button').nth(i).click()
     assert.equal(await page.locator('.card:visible').count(),count)
   }
@@ -54,7 +54,7 @@ try {
   }
   assert.equal(await page.locator('form').evaluate(f=>f.checkValidity()),true)
   assert.deepEqual(errors,[])
-  console.log('Passed: 17 pages, 6 widths, links, menu, filters, theme, language, form validation')
+  console.log(`Passed: ${urls.length+3} pages, 6 widths, links, menu, filters, theme, language, form validation`)
 } finally {
   await browser.close()
   server.close()

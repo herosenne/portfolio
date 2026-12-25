@@ -2,51 +2,80 @@
   "projecten": [
     {
       "id": "debian",
-      "tags": ["Debian", "CasaOS", "Crafty"],
-      "title": ["Minecraftserver", "Minecraft server"],
-      "summary": ["Een eigen Minecraftserver die ik vanaf een andere pc beheer via het dashboard van Crafty.", "A self-hosted Minecraft server that I manage from another computer through the Crafty dashboard."],
-      "flow": ["Debian", "CasaOS", "Crafty", "Minecraft"],
+      "tags": ["Debian", "Linux CLI", "SSH", "VPN"],
+      "title": ["Debian Server", "Debian Server"],
+      "summary": ["Een oude pc kreeg een tweede leven als thuisserver voor DNS, advertentieblokkering en media. Via een VPN kan ik hem ook buitenshuis beheren.", "I repurposed an old PC as a home server for DNS, ad blocking and media. A VPN lets me manage it away from home."],
+      "flow": ["Pc|PC", "Thuisnetwerk|Home network", "Debian", "CasaOS"],
       "sections": [
-        ["Waarom zonder desktop?", "Why skip the desktop?", "Ik wilde zo veel mogelijk geheugen en rekenkracht overhouden voor Minecraft. Daarom installeerde ik Debian zonder grafische desktop. Voor het dagelijkse beheer wilde ik wel een grafische interface.", "I wanted to leave as much memory and processing power as possible for Minecraft, so I installed Debian without a desktop. I still wanted a visual interface for everyday management."],
-        ["Beheer op afstand", "Remote management", "Via CasaOS kan ik vanaf een andere computer in mijn netwerk applicaties installeren. Daar koos ik Crafty voor het beheer van Minecraft. In het dashboard zie ik welke servers draaien, hoeveel spelers online zijn en waar ik plugins kan toevoegen.", "CasaOS lets me install applications from another computer on my network. I chose Crafty for Minecraft. Its dashboard shows running servers and player counts and lets me add plugins."],
-        ["Wat ik eruit haal", "What I learned", "Ik gebruik de terminal voor systeemonderhoud en de browser voor spelbeheer. Die verdeling maakt het makkelijker om een probleem te lokaliseren. Als het dashboard bereikbaar is maar het spel niet start, kijk ik eerst naar de serverlog in Crafty.", "I use the terminal for system maintenance and the browser for game management. This helps me narrow down issues. If the dashboard is available but the game will not start, I check the server log in Crafty first."]
+        ["De uitdaging", "The challenge", "Ik wilde een aantal betaalde abonnementen vervangen door diensten die ik zelf beheer. De server moest betrouwbaar en betaalbaar zijn. Ik wilde er ook van buitenaf bij kunnen, net zoals wanneer ik thuis op mijn netwerk zit.", "I wanted to replace some paid subscriptions with services I manage myself. The server had to be reliable and affordable, and I wanted to reach it when away from home."],
+        ["De aanpak", "My approach", "Ik installeerde Debian zonder grafische desktop op een oude pc. Ik beheer het systeem via de terminal en gebruik de webinterface van CasaOS om toepassingen te installeren en te beheren.", "I installed Debian without a graphical desktop on an old PC. I maintain the system in the terminal and use the CasaOS web interface to install and manage applications."],
+        ["Netwerkarchitectuur", "Network architecture", "Thuis bereik ik de server via de router. In de browser open ik CasaOS en via SSH werk ik in de terminal. Buitenshuis maak ik eerst een VPN-verbinding met mijn thuisnetwerk. Op de server draaien ook een DNS-dienst met advertentieblokkering en een mediaserver.", "At home I reach the server through my router. I open CasaOS in my browser and use SSH for terminal access. Away from home I first connect to my home network over a VPN. The server also runs a DNS service with ad blocking and a media server."],
+        ["Configuratie", "Configuration", "Ik werkte Debian bij, installeerde de basispakketten en testte het beheer via SSH. Daarna installeerde ik CasaOS, de advertentieblokker, de mediaserver en de VPN. In de router stelde ik de Debian-server in als DNS-server voor mijn netwerk.", "I updated Debian, installed the basic packages and tested SSH access. Then I installed CasaOS, the ad blocker, the media server and the VPN. I configured my router to use the Debian machine as the network’s DNS server."]
+      ]
+    },
+    {
+      "id": "hosting",
+      "tags": ["Git", "Netlify", "DNS"],
+      "title": ["Portfolio — CI/CD & hosting", "Portfolio — CI/CD & hosting"],
+      "summary": ["Hoe ik dit portfolio online zette met GitHub en Netlify en mijn website aanmeldde bij Google Search Console.", "How I published this portfolio using GitHub and Netlify and registered it with Google Search Console."],
+      "flow": ["Git", "GitHub", "Netlify", "Website"],
+      "sections": [
+        ["Van mijn pc naar het web", "From my PC to the web", "Ik wilde mijn projecten kunnen delen met één link. Bezoekers moeten mijn portfolio op hun smartphone of laptop kunnen openen. Zelf wil ik wijzigingen eerst lokaal bekijken en daarna dezelfde versie in het Nederlands en het Engels publiceren.", "I wanted to share my projects with a single link that works on phones and laptops. I preview changes locally before publishing the Dutch and English versions together."],
+        ["De website bouwen", "Building the site", "Ik bewaar de projectteksten in één JSON-bestand. Met npm run build maak ik daar de projectkaarten en detailpagina’s van. Hetzelfde script genereert de sitemap en zet mijn profielfoto om naar WebP. Tailwind maakt daarna het CSS-bestand voor de website.", "I keep the project descriptions in one JSON file. Running npm run build turns them into cards and detail pages. The script also generates the sitemap and converts my portrait to WebP. Tailwind then builds the stylesheet."],
+        ["Publiceren via GitHub en Netlify", "Publishing with GitHub and Netlify", "Met Git kan ik per wijziging zien welke bestanden ik heb aangepast. Ik stuur de code naar mijn repository op GitHub. Netlify host de website op een eigen netlify.app-adres. Voor CI/CD kan Netlify bij elke wijziging op GitHub de site opnieuw bouwen en de nieuwe versie publiceren zodra de build slaagt. Na een publicatie controleer ik of beide taalversies bereikbaar zijn en of de links naar de projecten werken.", "Git lets me review which files changed with each update. I push the code to my GitHub repository. Netlify hosts the site at its own netlify.app address. For CI/CD, Netlify can build the site on each push to GitHub and publish the new version once the build succeeds. After publishing, I check that both languages are available and the project links work."],
+        ["Vindbaarheid in Google", "Getting found on Google", "Via DNS vindt de browser het adres van mijn website. Om Google te laten weten welke pagina’s er zijn, heb ik een sitemap gemaakt. Ik plaatste het verificatiebestand van Google naast de homepage en voegde de site toe aan Search Console. Daar kan ik opvolgen welke pagina’s Google heeft opgenomen in de zoekresultaten.", "DNS helps the browser locate my site. I generated a sitemap to help Google discover the pages. I placed the verification file alongside the homepage and added the site to Search Console, where I can check which pages Google has indexed."]
       ]
     },
     {
       "id": "data-analyse",
-      "tags": ["NAS", "Database", "Web"],
-      "title": ["Bezoekersanalyse", "Visitor analytics"],
-      "summary": ["Een dashboard en een wekelijkse e-mail voor PC-Yellow met het aantal bezoekers per dag.", "A dashboard and weekly email for PC-Yellow showing daily visitor counts."],
-      "flow": ["In / uit|In / out", "NAS", "Dashboard", "E-mail|Email"],
+      "tags": ["MySQL", "PHP", "JavaScript", "Shell", "NAS"],
+      "title": ["Data-analyse & dashboard", "Data analysis & dashboard"],
+      "summary": ["Tijdens mijn stage bij PC-Yellow bouwde ik een dashboard dat de drukste dagen en uren toont. Een script op de NAS verstuurde automatisch rapporten per e-mail.", "During my internship at PC-Yellow, I built a dashboard showing the busiest days and hours. A script on the NAS automatically emailed reports."],
+      "flow": ["Bezoekersteller|Footfall counter", "NAS", "MySQL", "Dashboard"],
       "sections": [
-        ["De vraag van PC-Yellow", "The brief from PC-Yellow", "Tijdens mijn stage wilde het team weten hoeveel mensen de vestiging binnenkwamen en verlieten. Welke dagen waren druk en wanneer was het juist rustig?", "During my internship the team wanted to know how many people entered and left the shop. Which days were busy and which were quiet?"],
-        ["Van telling naar overzicht", "From counts to a dashboard", "Ik richtte een NAS in met een databank en koppelde die aan een website. De website maakt het mogelijk om de inkomende en uitgaande aantallen per dag te vergelijken.", "I set up a database on a NAS and connected it to a website. The website lets the team compare daily entries and exits."],
-        ["Een wekelijks rapport", "A weekly report", "De wekelijkse e-mail vermeldt de drukste en rustigste dag. Zo krijgt het team de belangrijkste cijfers ook zonder het dashboard te openen. Ik laat hier de opbouw zien en houd de bedrijfsgegevens privé.", "The weekly email highlights the busiest and quietest days. The team can see the key figures without opening the dashboard. I share the design here while keeping company data private."]
-      ]
-    },
-    {
-      "id": "ai-assistent",
-      "tags": ["Ollama", "Qwen", "PowerShell"],
-      "title": ["AI-assistent", "AI assistant"],
-      "summary": ["Een spraakgestuurde assistent die meekijkt op mijn scherm en helpt bij schoolwerk.", "A voice assistant that can look at my screen and help me with coursework."],
-      "flow": ["Stem|Voice", "Scherm|Screen", "Qwen", "Spraak|Speech"],
-      "sections": [
-        ["Een vraag stellen tijdens het werken", "Asking questions while working", "Als ik vastloop bij een opdracht, wil ik mijn scherm kunnen laten bekijken zonder eerst alles over te typen. Ik vraag de assistent hardop om mee te kijken en krijg een gesproken antwoord.", "When I get stuck on an assignment, I want help without copying everything on screen. I can ask the assistant to take a look and hear its reply."],
-        ["Modellen beheren met Ollama", "Managing models with Ollama", "Ik gebruik Ollama om modellen via PowerShell op mijn computer te laden. Zo kan ik verschillende modellen uitproberen zonder telkens de hele toepassing aan te passen.", "I use Ollama to load models on my computer through PowerShell. This lets me try different models without rewriting the entire application."],
-        ["Twee varianten van Qwen", "Two Qwen variants", "Ik gebruik een algemeen Qwen-model voor vragen en een coder-variant voor programmeerwerk. De assistent kan ook een toepassing openen of informatie opzoeken. Voor een programmeervraag controleer ik het voorstel door de code zelf te testen.", "I use a general Qwen model for questions and a coding variant for programming. The assistant can also open an application or look up information. For coding questions I check suggestions by testing the code myself."]
+        ["Wanneer kwamen de meeste bezoekers?", "When did most visitors arrive?", "PC-Yellow had al een bezoekersteller. Het team wilde elke week weten hoeveel mensen er per dag binnenkwamen, welke dag het drukst of juist het rustigst was en op welk uur de meeste bezoekers binnenkwamen.", "PC-Yellow already had a footfall counter. Each week, the team wanted to know how many people came in each day, which days were busiest and quietest, and which hour saw the most arrivals."],
+        ["De bezoekersteller aansluiten", "Connecting the counter", "Ik had nog nooit met een bezoekersteller gewerkt. Vooral de verbinding met de NAS was een uitdaging. Collega’s hielpen me met de netwerkinstellingen. Met hun uitleg stelde ik via de webinterface van de teller in dat die elk uur een bestand naar de NAS stuurde.", "I had never worked with a footfall counter before. Connecting it to the NAS was the hardest part. My colleagues helped me with the network settings. With their guidance, I used the counter’s web interface to configure hourly file transfers to the NAS."],
+        ["Van bestand naar dashboard", "From file to dashboard", "Op de NAS liet ik de gegevens uit de bestanden in een MySQL-databank inlezen. Met PHP haalde ik de cijfers op en met JavaScript toonde ik ze in grafieken. Het team kon inzoomen op één dag om de aantallen per uur te bekijken of een week, een maand, een jaar of de volledige meetperiode kiezen.", "On the NAS, I set up an import that loaded the files into a MySQL database. I used PHP to retrieve the figures and JavaScript to draw the charts. The team could select a day to see hourly counts or view a week, a month, a year or the entire period on record."],
+        ["Een rapport per ontvanger", "Individual reporting schedules", "Ik plande een shellscript op de NAS dat elke dag controleerde wie een rapport moest krijgen. Per ontvanger kon ik kiezen voor een dagelijkse, wekelijkse of maandelijkse e-mail. Het weekrapport bevatte de bezoekersaantallen per dag, de drukste en rustigste dag en het piekuur van de week.", "I scheduled a shell script on the NAS to check each day who was due a report. I could set a daily, weekly or monthly schedule for each recipient. The weekly email included daily visitor counts, the busiest and quietest days and the peak hour of the week."],
+        ["De demonstratie", "The demonstration", "Aan het einde van mijn stage werkte het hele systeem, van de bestandsoverdracht tot de automatische e-mails. Ik gaf mijn stagebegeleider een demonstratie en presenteerde het project daarna op school.", "By the end of my internship the entire system worked, from file transfer to automatic emails. I gave my internship supervisor a demonstration and later presented the project at school."],
+        ["Wat ik nu anders zou doen", "What I would do differently", "Bij een volgende koppeling zou ik eerst zelf de documentatie van het apparaat doornemen en een bestand proberen over te zetten. Als dat niet lukt, kan ik mijn collega’s precies laten zien bij welke stap ik vastloop en wat ik al geprobeerd heb.", "Next time, I would first read the device documentation and try transferring a file myself. If I got stuck, I could show my colleagues exactly which step failed and what I had already tried."]
       ]
     },
     {
       "id": "homelab",
-      "tags": ["LAN", "Hardware", "Linux"],
-      "title": ["Mijn thuisnetwerk", "My home network"],
-      "summary": ["Hoe ik mijn thuisnetwerk gebruik om met servers te experimenteren met een beperkt budget.", "How I use my home network to experiment with servers on a budget."],
-      "flow": ["Pc|PC", "LAN", "Server", "Crafty"],
-      "sections": [
-        ["Klein beginnen", "Starting small", "Met mijn thuisnetwerk wil ik ontdekken hoeveel ik met een beperkt budget zelf kan doen. Mijn Minecraftserver is een praktisch voorbeeld. Ik gebruik één computer voor de server en een andere om hem te beheren.", "I use my home network to see what I can do on a small budget. My Minecraft server is a practical example. I run the server on one computer and manage it from another."],
-        ["Het pad van een verbinding", "Following a connection", "Het schema volgt een beheersessie binnen het lokale netwerk. Vanuit de browser op mijn pc ga ik naar het lokale adres van de server. Daar open ik het dashboard van Crafty. De echte adressen en mijn plattegrond laat ik weg.", "The diagram follows a management session on the local network. From my PC browser I visit the local address of the server and open the Crafty dashboard. I keep real addresses and floor plans private."],
-        ["Hoe ik een storing onderzoek", "How I troubleshoot", "Als een pagina niet opent, controleer ik eerst de netwerkverbinding van mijn pc. Daarna kijk ik of de server bereikbaar is en of de juiste toepassing draait. Zo kan ik de netwerkverbinding en de toepassing afzonderlijk testen.", "If a page fails to open, I check my PC connection first. Then I check whether the server is reachable and the application is running. This lets me test connectivity and the application separately."]
-      ]
+      "tags": ["Zabbix", "Netwerk", "Routing"],
+      "title": ["Monitoring & Homelab", "Monitoring & Homelab"],
+      "summary": ["Met Zabbix de bereikbaarheid van mijn servers en netwerkapparaten volgen en storingen lokaliseren.", "Use Zabbix to monitor server and network availability and locate faults in my homelab."]
+    },
+    {
+      "id": "backup",
+      "tags": ["Backup", "Restore", "Storage"],
+      "title": ["Backup & Disaster Recovery", "Backup & Disaster Recovery"],
+      "summary": ["Back-ups van servers maken en met hersteltests nagaan welke gegevens na een storing terug te halen zijn.", "Back up servers and run recovery tests to see which data can be restored after a failure."]
+    },
+    {
+      "id": "active-directory",
+      "tags": ["Windows Server", "AD DS", "GPO"],
+      "title": ["Active Directory Lab", "Active Directory Lab"],
+      "summary": ["Gebruikers en computers in een Windows-domein beheren en groepsbeleid per afdeling toepassen.", "Manage users and computers in a Windows domain and apply group policies by department."]
+    },
+    {
+      "id": "automation",
+      "tags": ["Ansible", "PowerShell", "SSH"],
+      "title": ["Infrastructure Automation", "Infrastructure Automation"],
+      "summary": ["Met één script dezelfde instellingen op meerdere servers toepassen en controleren of elke taak gelukt is.", "Apply the same settings to multiple servers with one script and check the result of each task."]
+    },
+    {
+      "id": "siem",
+      "tags": ["Wazuh", "SIEM", "Logging"],
+      "title": ["SIEM & Security Monitoring", "SIEM & Security Monitoring"],
+      "summary": ["Logboeken van verschillende systemen samenbrengen in Wazuh en meldingen over verdachte activiteit onderzoeken.", "Collect logs from multiple systems in Wazuh and investigate alerts about suspicious activity."]
+    },
+    {
+      "id": "ai-assistent",
+      "tags": ["AI", "Python", "API", "IoT"],
+      "title": ["Atlas — AI-assistent voor mijn homelab", "Atlas — AI assistant for my homelab"],
+      "summary": ["Een assistent die via API’s informatie uit mijn homelab opvraagt en verbonden apparaten aanstuurt.", "An assistant that uses APIs to check my homelab and control connected devices."]
     }
   ]
 }
